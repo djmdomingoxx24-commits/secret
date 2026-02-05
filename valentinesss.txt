@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Valentine's Day</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base reset with mobile-first approach */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 16px;
+        }
+        
+        /* Optimize for mobile performance - reduce hearts on mobile */
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.7);
+            font-size: 16px;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        /* Main container optimized for mobile */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(214, 41, 118, 0.2);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 5px solid #ff5d8f;
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Typography for mobile */
+        h1 {
+            color: #ff5d8f;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            line-height: 1.3;
+            text-shadow: 1px 1px 0px rgba(255, 182, 193, 0.5);
+            padding: 0 10px;
+        }
+        
+        .question {
+            color: #d63384;
+            font-size: 1.4rem;
+            margin-bottom: 32px;
+            font-weight: 700;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+        
+        /* Button layout for mobile touch */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 32px;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 20px 0;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            user-select: none;
+            min-height: 60px;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .yes-btn {
+            background-color: #ff5d8f;
+            color: white;
+            order: 1; /* Yes button appears first on mobile */
+        }
+        
+        .yes-btn:active, .yes-btn:hover {
+            background-color: #e04a7a;
+            box-shadow: 0 8px 16px rgba(255, 93, 143, 0.3);
+        }
+        
+        .no-btn {
+            background-color: #4ecdc4;
+            color: white;
+            order: 2; /* No button appears second on mobile */
+            position: relative; /* For absolute positioning on mobile */
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .no-btn:active, .no-btn:hover {
+            background-color: #3db8af;
+            box-shadow: 0 8px 16px rgba(78, 205, 196, 0.3);
+        }
+        
+        /* Simplified Cupid for mobile */
+        .cupid {
+            position: relative;
+            width: 140px;
+            height: 160px;
+            margin: 25px auto 10px;
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+        
+        .cupid-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .cupid-wing {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            top: 40px;
+            z-index: 1;
+            box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cupid-wing.left {
+            left: 10px;
+            transform: rotate(-30deg);
+        }
+        
+        .cupid-wing.right {
+            right: 10px;
+            transform: rotate(30deg);
+        }
+        
+        .cupid-body-main {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: #fff5e6;
+            border-radius: 40px 40px 30px 30px;
+            left: 50%;
+            top: 30px;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cupid-face {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #ffe4cc;
+            border-radius: 50%;
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+        
+        .cupid-eye {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+            top: 18px;
+        }
+        
+        .cupid-eye.left {
+            left: 10px;
+        }
+        
+        .cupid-eye.right {
+            right: 10px;
+        }
+        
+        .cupid-bow {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 5px solid #ff5d8f;
+            border-radius: 50%;
+            border-top-color: transparent;
+            border-right-color: transparent;
+            transform: rotate(-45deg);
+            top: 80px;
+            left: 25px;
+            z-index: 3;
+        }
+        
+        .cupid-arrow {
+            position: absolute;
+            width: 80px;
+            height: 6px;
+            background: #ff5d8f;
+            border-radius: 3px;
+            top: 100px;
+            left: 40px;
+            transform: rotate(20deg);
+            z-index: 1;
+            transition: transform 0.4s ease;
+        }
+        
+        .cupid-arrow:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 12px solid #ff5d8f;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            right: -12px;
+            top: -5px;
+        }
+        
+        .cupid-arrow:after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ff5d8f;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            left: -12px;
+            top: -4px;
+            transform: rotate(90deg);
+        }
+        
+        /* Message display optimized for mobile */
+        .message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px 16px;
+            background: #fff0f5;
+            border-radius: 16px;
+            color: #d63384;
+            font-size: 1.3rem;
+            font-weight: 700;
+            animation: fadeIn 0.5s ease;
+            border: 2px dashed #ff5d8f;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Mobile-specific enhancements */
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                max-width: 300px;
+            }
+            
+            .cupid {
+                width: 160px;
+                height: 180px;
+            }
+        }
+        
+        /* Tablet and larger screens */
+        @media (min-width: 768px) {
+            .buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .btn {
+                width: auto;
+                padding: 18px 40px;
+            }
+            
+            .cupid {
+                width: 200px;
+                height: 220px;
+                position: absolute;
+                bottom: -30px;
+                right: -30px;
+                margin: 0;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Large screens */
+        @media (min-width: 1024px) {
+            .container {
+                padding: 40px 30px;
+                max-width: 700px;
+            }
+            
+            .cupid {
+                width: 250px;
+                height: 300px;
+            }
+        }
+        
+        /* Fix for mobile Safari 100vh issue */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+        }
+        
+        /* Prevent text selection on buttons */
+        .btn {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Reduce motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .heart, .cupid-arrow, .btn {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <div id="hearts-container"></div>
+    
+    <div class="container">
+        <h1>Happy Valentine's Day!</h1>
+        <div class="question">Will you be my Valentine?</div>
+        
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">
+                <i class="fas fa-heart"></i> YES
+            </button>
+            <button class="btn no-btn" id="noBtn">
+                <i class="fas fa-times"></i> NO
+            </button>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <!-- Cupid character -->
+        <div class="cupid">
+            <div class="cupid-body">
+                <div class="cupid-wing left"></div>
+                <div class="cupid-wing right"></div>
+                <div class="cupid-body-main">
+                    <div class="cupid-face">
+                        <div class="cupid-eye left"></div>
+                        <div class="cupid-eye right"></div>
+                    </div>
+                    <div class="cupid-bow"></div>
+                </div>
+                <div class="cupid-arrow" id="cupid-arrow"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Optimized for mobile performance
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const heartsContainer = document.getElementById('hearts-container');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const messageElement = document.getElementById('message');
+            const arrow = document.getElementById('cupid-arrow');
+            
+            // Mobile-optimized: create fewer hearts for better performance
+            function createHearts() {
+                const isMobile = window.innerWidth <= 768;
+                const heartCount = isMobile ? 12 : 25;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    
+                    // Size optimized for mobile
+                    const size = isMobile ? (Math.random() * 20 + 10) : (Math.random() * 30 + 15);
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 3 + 4;
+                    
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.left = `${left}vw`;
+                    heart.style.top = `${Math.random() * 100}vh`;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.animationDuration = `${duration}s`;
+                    
+                    // Random color from a smaller set for better performance
+                    const colors = ['#ff5d8f', '#ff97b7', '#ffacc5'];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Yes button handler with touch optimization
+            yesBtn.addEventListener('click', handleYesClick);
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault(); // Prevent double-tap zoom on mobile
+                handleYesClick();
+            }, {passive: false});
+            
+            function handleYesClick() {
+                const messages = [
+                    "Yay! You've made me so happy! ❤️",
+                    "Best Valentine's Day ever! 💖",
+                    "My heart is doing happy dances! 💃",
+                    "You just made my day perfect! 🌹",
+                    "I knew you'd say yes! 😊"
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                showMessage(randomMessage);
+                
+                // Animate cupid's arrow
+                arrow.style.transform = 'rotate(0deg) translateX(30px)';
+                
+                // Reset arrow after animation
+                setTimeout(() => {
+                    arrow.style.transform = 'rotate(20deg)';
+                }, 800);
+                
+                // Provide haptic feedback on supported devices
+                if (navigator.vibrate) {
+                    navigator.vibrate([50, 30, 50]);
+                }
+            }
+            
+            // No button handler with mobile optimization
+            let noButtonClickCount = 0;
+            let noButtonMoveTimeout;
+            
+            noBtn.addEventListener('click', handleNoClick);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault(); // Prevent double-tap zoom
+                handleNoClick();
+            }, {passive: false});
+            
+            function handleNoClick() {
+                noButtonClickCount++;
+                
+                // Different behavior based on click count
+                if (noButtonClickCount >= 5) {
+                    showMessage("Ok, I give up! But I still think you're amazing! 😊");
+                    noBtn.style.position = 'static';
+                    noBtn.style.transform = 'none';
+                    return;
+                }
+                
+                // Move the NO button randomly on mobile
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Calculate random position within container (mobile optimized)
+                const maxX = containerRect.width - btnRect.width - 30;
+                const maxY = containerRect.height - btnRect.height - 30;
+                
+                // Ensure button stays visible on screen
+                const safeX = Math.max(10, Math.min(maxX, Math.random() * maxX));
+                const safeY = Math.max(10, Math.min(maxY, Math.random() * maxY));
+                
+                // Only apply absolute positioning after first click
+                if (noButtonClickCount === 1) {
+                    noBtn.style.position = 'absolute';
+                    noBtn.style.left = `${safeX}px`;
+                    noBtn.style.top = `${safeY}px`;
+                } else {
+                    // Smooth transition for subsequent moves
+                    noBtn.style.transition = 'left 0.3s ease, top 0.3s ease';
+                    noBtn.style.left = `${safeX}px`;
+                    noBtn.style.top = `${safeY}px`;
+                }
+                
+                // Show funny message
+                const messages = [
+                    "Oh no! Try again! 💘",
+                    "Are you sure? 😉",
+                    "Cupid says try the other button! 🏹",
+                    "I think you meant YES! 😄",
+                    "That's not the right answer! Try again! 😋"
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                showMessage(randomMessage);
+                
+                // Animate cupid's arrow
+                arrow.style.transform = 'rotate(-20deg) translateX(-20px)';
+                
+                // Reset arrow after animation
+                setTimeout(() => {
+                    arrow.style.transform = 'rotate(20deg)';
+                }, 600);
+                
+                // Provide haptic feedback on supported devices
+                if (navigator.vibrate) {
+                    navigator.vibrate(50);
+                }
+                
+                // Clear any existing timeout
+                if (noButtonMoveTimeout) clearTimeout(noButtonMoveTimeout);
+                
+                // Reset button position after 5 seconds if not clicked again
+                noButtonMoveTimeout = setTimeout(() => {
+                    noBtn.style.transition = 'left 0.5s ease, top 0.5s ease';
+                    noBtn.style.position = 'static';
+                    noBtn.style.transform = 'none';
+                    showMessage("Come on, give YES a try! 💝");
+                }, 5000);
+            }
+            
+            // Show message function
+            function showMessage(text) {
+                messageElement.textContent = text;
+                messageElement.style.display = 'block';
+                
+                // Auto-hide message after timeout
+                setTimeout(() => {
+                    messageElement.style.display = 'none';
+                }, 4000);
+            }
+            
+            // Initialize on load
+            createHearts();
+            
+            // Show initial message after a short delay
+            setTimeout(() => {
+                showMessage("Tap YES for a wonderful Valentine's Day! 💝");
+            }, 800);
+            
+            // Handle orientation change for mobile
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+                    // Reset hearts on resize/orientation change
+                    heartsContainer.innerHTML = '';
+                    createHearts();
+                    
+                    // Reset button position on orientation change
+                    if (noButtonClickCount > 0) {
+                        noBtn.style.position = 'static';
+                        noBtn.style.transform = 'none';
+                    }
+                }, 250);
+            });
+            
+            // Prevent context menu on buttons for better mobile UX
+            noBtn.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>
